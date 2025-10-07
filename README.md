@@ -5,10 +5,11 @@ A message processing microservice that handles reliable delivery of queued messa
 ## Service Overview
 
 **Purpose**: Message delivery processor (not message creator)
-- Processes queued messages from database every 2 minutes  
-- Sends via webhook to external SMS/email gateways
-- Tracks delivery status and prevents duplicates
-- Provides REST API for monitoring and control
+
+-   Processes queued messages from database every 2 minutes
+-   Sends via webhook to external SMS/email gateways
+-   Tracks delivery status and prevents duplicates
+-   Provides REST API for monitoring and control
 
 **Enterprise Patterns**: Separation of concerns, idempotency, fault tolerance, observability
 
@@ -150,43 +151,3 @@ This checks:
 -   Message processing functionality
 -   API endpoint responses
 -   Integration with external webhook
-
-## Integration Examples
-
-### Web Application Integration
-
-```javascript
-// Frontend triggers message via API
-fetch("/api/notifications", {
-    method: "POST",
-    body: JSON.stringify({
-        userId: 123,
-        type: "order_confirmation",
-        orderId: "ORD-456",
-    }),
-});
-// Backend inserts message record, this service delivers it
-```
-
-### CRM Integration
-
-```sql
--- Database trigger for customer status changes
-CREATE TRIGGER customer_welcome
-AFTER INSERT ON customers
-FOR EACH ROW
-INSERT INTO messages (`to`, content)
-VALUES (NEW.phone, 'Welcome to our platform!');
-```
-
-### Marketing Automation
-
-```sql
--- Scheduled campaign via cron job
-INSERT INTO messages (`to`, content)
-SELECT phone, 'Weekly newsletter available'
-FROM customers
-WHERE newsletter_subscribed = true;
-```
-
-This modular design allows the message service to serve multiple applications while maintaining clean separation of concerns and enabling independent scaling and deployment.
