@@ -1,0 +1,37 @@
+openapi: 3.0.0
+info:
+  title: Message Sending Service
+  version: 1.0.0
+servers:
+  - url: http://localhost:8081
+paths:
+  /api/messages/start:
+    post:
+      summary: Start message service
+      responses:
+        '200':
+          description: Service started
+  /api/messages/stop:
+    post:
+      summary: Stop message service
+      responses:
+        '200':
+          description: Service stopped
+  /api/messages/status:
+    get:
+      summary: Get service status
+      responses:
+        '200':
+          description: Service status
+  /api/messages/sent:
+    get:
+      summary: Get sent messages
+      responses:
+        '200':
+          description: List of sent messages
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK

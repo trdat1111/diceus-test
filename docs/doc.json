@@ -1,0 +1,183 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Message Sending Service",
+    "description": "API for controlling message sending service",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8081",
+      "description": "Local server"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "description": "Check if the service is running",
+        "responses": {
+          "200": {
+            "description": "Service is healthy",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "OK"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/messages/status": {
+      "get": {
+        "summary": "Get service status",
+        "description": "Get current status of message processing service",
+        "responses": {
+          "200": {
+            "description": "Service status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "is_running": {
+                      "type": "boolean",
+                      "description": "Whether the service is currently running"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/messages/start": {
+      "post": {
+        "summary": "Start message service",
+        "description": "Start the message processing service",
+        "responses": {
+          "200": {
+            "description": "Service started successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Service started"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Service already running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Service is already running"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/messages/stop": {
+      "post": {
+        "summary": "Stop message service",
+        "description": "Stop the message processing service",
+        "responses": {
+          "200": {
+            "description": "Service stopped successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Service stopped"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Service not running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Service is not running"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/messages/sent": {
+      "get": {
+        "summary": "Get sent messages",
+        "description": "Retrieve list of successfully sent messages",
+        "responses": {
+          "200": {
+            "description": "List of sent messages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "description": "Message ID"
+                      },
+                      "to": {
+                        "type": "string",
+                        "description": "Recipient phone number"
+                      },
+                      "content": {
+                        "type": "string",
+                        "description": "Message content"
+                      },
+                      "sent_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Timestamp when message was sent"
+                      },
+                      "message_id": {
+                        "type": "string",
+                        "description": "External message ID from webhook"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
